@@ -14,8 +14,9 @@ npm start   # http://localhost:8080
 ## Nasazení na GitHub Pages
 
 1. Vytvořte na GitHubu repozitář a nahrajte do něj tuto složku (větev `main`).
-2. V repozitáři otevřete **Settings → Pages → Source** a zvolte **Deploy from a branch**.
-3. Vyberte větev `main`, složku `/ (root)` a uložte. Každé další nahrání do `main` se nasadí samo.
+2. V repozitáři otevřete **Settings → Pages → Source** a zvolte **GitHub Actions**.
+3. Každé další nahrání do `main` se nasadí samo podle `.github/workflows/pages.yml`. Na web jdou jen
+   soubory aplikace; novou složku nebo soubor v kořeni je nutné doplnit i do workflow.
 
 Na telefonu pak stránku otevřete a zvolte **Přidat na plochu**. Nová verze se načte při dalším
 otevření aplikace s připojením k internetu.
