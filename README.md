@@ -8,18 +8,21 @@ Recepty a fotky zůstávají v zařízení (IndexedDB).
 Je potřeba [Node.js](https://nodejs.org). Otevřít `index.html` přímo ze souboru nestačí.
 
 ```
-npm start   # http://localhost:8080
+npm start      # http://localhost:8080
+npm test
 ```
+
+Při úpravách: dokud je aplikace otevřená, obsluhuje ji offline mezipaměť. Ve vývojářských nástrojích
+prohlížeče zapněte **Application → Service workers → Bypass for network**.
 
 ## Nasazení na GitHub Pages
 
 1. Vytvořte na GitHubu repozitář a nahrajte do něj tuto složku (větev `main`).
 2. V repozitáři otevřete **Settings → Pages → Source** a zvolte **GitHub Actions**.
-3. Každé další nahrání do `main` se nasadí samo podle `.github/workflows/pages.yml`. Na web jdou jen
-   soubory aplikace; novou složku nebo soubor v kořeni je nutné doplnit i do workflow.
+3. Každé nahrání do `main` spustí testy a nasadí složku `app`.
 
-Na telefonu pak stránku otevřete a zvolte **Přidat na plochu**. Nová verze se načte při dalším
-otevření aplikace s připojením k internetu.
+Na telefonu pak stránku otevřete a zvolte **Přidat na plochu**. Nová verze se projeví
+po zavření a opětovném otevření aplikace.
 
 ## Bezpečnost
 
@@ -33,8 +36,8 @@ otevření aplikace s připojením k internetu.
 
 | Soubor | Obsah |
 | --- | --- |
-| `js/views/` | úvodní dlaždice, detail, úprava, nastavení |
-| `js/store.js`, `storage.js` | logika a ukládání |
-| `js/backup.js` | export a kontrola importu |
-| `css/app.css` | vzhled (světlý i tmavý) |
-| `sw.js` | offline režim; nový soubor aplikace je nutné přidat do seznamu |
+| `app/js/views/` | úvodní dlaždice, detail, úprava, nastavení |
+| `app/js/store.js`, `storage.js` | logika a ukládání |
+| `app/js/backup.js` | export a kontrola importu |
+| `app/css/app.css` | vzhled (světlý i tmavý) |
+| `app/sw.js` | offline režim; nový soubor v `app` je nutné přidat do seznamu |

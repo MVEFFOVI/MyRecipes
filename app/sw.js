@@ -1,6 +1,7 @@
-// Offline režim. Přednost má síť, mezipaměť slouží, když není dostupná.
+// Offline režim. Verzi při nasazení nahradí GitHub Actions, tím se obnoví mezipaměť.
+const VERSION = '__VERSION__';
 const PREFIX = 'moje-recepty-js-';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + VERSION;
 
 const FILES = [
     './',
@@ -36,18 +37,10 @@ self.addEventListener('activate', event => event.waitUntil(
 ));
 
 self.addEventListener('fetch', event => {
-    const { request } = event;
-    if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
-    event.respondWith(caches.open(CACHE).then(async cache => {
-        try {
-            // 'no-cache' ověří na serveru, zda se soubor nezměnil.
-            const response = await fetch(request, { cache: 'no-cache', signal: AbortSignal.timeout(4000) });
-            if (response.ok) event.waitUntil(cache.put(request, response.clone()));
-            return response;
-        } catch (error) {
-            const cached = await cache.match(request, { ignoreSearch: true });
-            if (cached) return cached;
-            throw error;
-        }
-    }));
+    if (event.request.method !== 'GET') return;
+    event.respondWith(
+        caches.open(CACHE)
+            .then(cache => cache.match(event.request, { ignoreSearch: true }))
+            .then(cached => cached ?? fetch(event.request))
+    );
 });

@@ -1,7 +1,7 @@
 import { readBackup, writeBackup } from './backup.js';
 import { newId } from './model.js';
 
-/** Logika nad úložištěm. Úložiště se předává zvenku. */
+/** Logika nad úložištěm. Úložiště se předává, aby šla testovat bez prohlížeče. */
 export function createStore(storage) {
     let recipes = [];
     let loading;
